@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AudioBoost Help</title><link rel="stylesheet" href="sidebar.css"></head>
+<body><main>
+  <h1>AudioBoost</h1>
+  <p>Open Plugin → AudioBoost → Show AudioBoost. Choose a preset to enable enhancement, or use the master switch to bypass it. Reset removes AudioBoost processing and restores its default controls.</p>
+  <p>Clarity uses voice-focused equalization; compression reduces loud peaks and adds gentle makeup gain. Gain boosts quiet audio. Peak limiting sets a −1 dBFS sample ceiling inside this chain.</p>
+  <p>Your source files and IINA volume are untouched. Other filters, system volume and downstream processing can still affect the final output.</p>
+  <p>AudioBoost needs decoded PCM audio. If bitstream passthrough is enabled, select PCM output in IINA. If a chain is rejected, choose another preset or Retry. See Window → Log Viewer for details.</p>
+  <p>Shortcuts: Option–Shift–A (sidebar), E (enable), P (next preset), R (reset). Disable these in the plugin preferences if they conflict with your bindings.</p>
+  <p>Before unloading, disabling or reloading the plugin in IINA Settings, turn its master switch off in each player window, or restart IINA afterwards. IINA does not expose a JavaScript unload callback.</p>
+</main></body></html>

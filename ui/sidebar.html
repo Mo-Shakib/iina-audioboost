@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'">
+  <title>AudioBoost</title>
+  <link rel="stylesheet" href="sidebar.css">
+  <script src="sidebar.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><h1>AudioBoost</h1><p>A little more presence.</p></div></div>
+      <label class="switch" title="Enable audio enhancement"><input id="enabled" type="checkbox" role="switch" aria-label="Enable AudioBoost" disabled><span aria-hidden="true"></span></label>
+    </header>
+
+    <div class="status-line"><span id="status-dot" class="dot"></span><span id="status" role="status">Connecting to IINA…</span></div>
+    <section aria-labelledby="presets-heading">
+      <div class="section-heading"><h2 id="presets-heading">PRESETS</h2><span id="preset-name">Original</span></div>
+      <div id="presets" class="presets" role="group" aria-label="Audio presets"></div>
+      <p id="preset-detail" class="detail">Choose a sound for what’s playing.</p>
+    </section>
+
+    <section class="card" aria-labelledby="adjust-heading">
+      <div class="section-heading"><h2 id="adjust-heading">FINE TUNE</h2><span class="caption">This window</span></div>
+      <div class="control gain-control">
+        <div class="control-heading"><label for="gain">Volume gain</label><output for="gain" id="gain-value">0 dB</output></div>
+        <input id="gain" type="range" min="-12" max="18" step="0.5" value="0" disabled>
+        <div class="range-labels" aria-hidden="true"><span>−12 dB</span><span>+18 dB</span></div>
+      </div>
+      <div class="control">
+        <div class="control-heading"><label for="clarity">Dialogue clarity</label><output for="clarity" id="clarity-value">0%</output></div>
+        <p class="control-help" id="clarity-help">Give voices more definition</p>
+        <input id="clarity" type="range" min="0" max="100" step="1" value="0" aria-describedby="clarity-help" disabled>
+      </div>
+      <div class="control">
+        <div class="control-heading"><label for="compression">Dynamic compression</label><output for="compression" id="compression-value">0%</output></div>
+        <p class="control-help" id="compression-help">Narrow the gap between quiet and loud</p>
+        <input id="compression" type="range" min="0" max="100" step="1" value="0" aria-describedby="compression-help" disabled>
+      </div>
+      <div class="control">
+        <div class="control-heading"><label for="bass">Bass</label><output for="bass" id="bass-value">0 dB</output></div>
+        <input id="bass" type="range" min="-12" max="12" step="0.5" value="0" disabled>
+        <div class="range-labels" aria-hidden="true"><span>Less warmth</span><span>More weight</span></div>
+      </div>
+      <div class="limiter-row"><div><label for="limiter">Peak limiting</label><p class="control-help">Keep boosted peaks under control</p></div><input id="limiter" type="checkbox" checked disabled></div>
+    </section>
+
+    <p id="notice" class="notice" role="status">Your source media stays untouched.</p>
+    <button id="retry" class="retry" hidden>Retry enhancement</button>
+    <button id="reset" class="reset" disabled>Reset to original audio</button>
+    <footer>PROCESSED ON YOUR MAC <span aria-hidden="true">·</span> OFFLINE</footer>
+  </main>
+</body>
+</html>

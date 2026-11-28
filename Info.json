@@ -1,0 +1,16 @@
+{
+  "name": "AudioBoost",
+  "version": "1.0.0",
+  "identifier": "org.audioboost.iina",
+  "author": { "name": "AudioBoost contributors" },
+  "description": "Offline, real-time dialogue clarity, compression and volume enhancement.",
+  "entry": "main.js",
+  "sidebarTab": { "name": "AudioBoost" },
+  "preferencesPage": "ui/preferences.html",
+  "helpPage": "ui/help.html",
+  "permissions": ["file-system"],
+  "preferenceDefaults": {
+    "audioState": { "enabled": false, "preset": "original", "gain": 0, "clarity": 0, "compression": 0, "bass": 0, "limiter": true },
+    "shortcuts": true
+  }
+}
