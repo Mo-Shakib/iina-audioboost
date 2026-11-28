@@ -8,7 +8,7 @@ AudioBoost processes decoded audio in memory using the mpv and FFmpeg libraries 
 
 Use **IINA 1.4.0 or later with plugin support enabled**. Development verification uses IINA 1.5.0; see [compatibility and validation](docs/COMPATIBILITY.md) for the exact coverage and limitations. Audio must be decoded to PCM; bitstream passthrough cannot be enhanced.
 
-1. Download `AudioBoost-1.0.0.iinaplgz` from this project's release artifacts, or build it with the command below.
+1. Download [AudioBoost-1.0.0.iinaplgz](https://github.com/Mo-Shakib/iina-audioboost/releases/download/v1.0.0/AudioBoost-1.0.0.iinaplgz) from [GitHub Releases](https://github.com/Mo-Shakib/iina-audioboost/releases), or build it with the command below.
 2. Open the file with IINA and accept the plugin installation. If plugins are unavailable, enable IINA's plugin system in Settings and restart IINA.
 3. Open a media file, then choose **Plugin → AudioBoost → Show AudioBoost**.
 4. Choose a preset. Original is selected and enhancement is off on first installation.

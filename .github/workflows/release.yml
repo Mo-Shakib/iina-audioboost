@@ -1,0 +1,49 @@
+name: Publish AudioBoost release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audioboost-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run package
+      - name: Verify package checksum
+        working-directory: dist
+        run: sha256sum --check AudioBoost-*.iinaplgz.sha256
+      - name: Publish package and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./Info.json').version")
+          tag="v$version"
+          package="dist/AudioBoost-$version.iinaplgz"
+          notes="docs/releases/$tag.md"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving its assets unchanged."
+            exit 0
+          fi
+          gh release create "$tag" "$package" "$package.sha256" \
+            --draft --target "$GITHUB_SHA" --title "AudioBoost $version" \
+            --notes-file "$notes"
+          gh release edit "$tag" --draft=false --latest
